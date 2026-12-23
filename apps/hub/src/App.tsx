@@ -28,6 +28,12 @@ const TOOLS: Tool[] = [
     href: './vocabulary-builder/',
   },
   {
+    name: 'Music Writer',
+    status: 'available',
+    blurb: 'Write music on a piano roll by tapping, scanning or dwelling: single notes or whole chords, played back and saved as a MIDI file for any notation program.',
+    href: './music-writer/',
+  },
+  {
     name: 'Dwell Panels',
     status: 'planned',
     blurb: 'Design your own big-button panels for dwell, switch or touch: care needs, pain scales, quick replies.',

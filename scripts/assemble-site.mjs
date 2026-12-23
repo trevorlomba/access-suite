@@ -17,6 +17,8 @@ const APPS = [
   { from: 'apps/phrase-board/dist', to: 'phrase-board', name: 'Phrase Board', short: 'Phrase Board' },
   { from: 'apps/listen-reply/dist', to: 'listen-reply', name: 'Listen & Reply', short: 'Listen' },
   { from: 'apps/vocabulary-builder/dist', to: 'vocabulary-builder', name: 'Vocabulary Builder', short: 'Vocabulary' },
+  // Music Writer has no AI and makes no network requests, so its page may not connect anywhere.
+  { from: 'apps/music-writer/dist', to: 'music-writer', name: 'Music Writer', short: 'Music', connect: "'self'" },
 ];
 
 // Content Security Policy for the built site (dev is left alone: Vite's hot
@@ -25,13 +27,14 @@ const APPS = [
 // network requests only to this site and the two AI providers.
 // It goes right after <meta charset>, since a meta CSP only covers what follows it.
 const CHARSET = '<meta charset="UTF-8" />';
-const CSP = [
+const AI_CONNECT = "'self' https://api.anthropic.com https://api.openai.com";
+const csp = (connect = AI_CONNECT) => [
   "default-src 'self'",
   "script-src 'self'",
   "style-src 'self'",
   "img-src 'self' data:",
   "font-src 'self'",
-  "connect-src 'self' https://api.anthropic.com https://api.openai.com",
+  `connect-src ${connect}`,
   "worker-src 'self'",
   "manifest-src 'self'",
   "object-src 'none'",
@@ -81,7 +84,7 @@ for (const app of APPS) {
   writeFileSync(
     htmlPath,
     html
-      .replace(CHARSET, `${CHARSET}\n    <meta http-equiv="Content-Security-Policy" content="${CSP}" />`)
+      .replace(CHARSET, `${CHARSET}\n    <meta http-equiv="Content-Security-Policy" content="${csp(app.connect)}" />`)
       .replace('</head>', `    ${tags}\n  </head>`),
   );
 }
