@@ -40,6 +40,9 @@ export const anthropicAdapter: Adapter = async (cfg, prompt, _req, signal) => {
     if (err instanceof Anthropic.AuthenticationError || err instanceof Anthropic.PermissionDeniedError) {
       throw new AiError('auth', 'Anthropic rejected the API key. Check it in Settings.');
     }
+    if (err instanceof Anthropic.NotFoundError) {
+      throw new AiError('api', `Anthropic doesn't offer the model "${model}" any more. Pick another model in Settings.`);
+    }
     if (err instanceof Anthropic.RateLimitError) {
       throw new AiError('rate_limit', 'Anthropic rate limit reached. Try again in a moment.');
     }

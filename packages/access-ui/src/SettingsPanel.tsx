@@ -190,6 +190,11 @@ export function SettingsPanel({ showAi = true }: { showAi?: boolean }) {
             Turns a few words into full sentences to choose from. Everything else works without it. Your key is stored
             only in this browser and sent only to the provider you pick — never to us.
           </p>
+          <p className="help" role="note">
+            When you ask for sentences, the words you picked are sent to the provider you choose (Anthropic or OpenAI)
+            and handled under that company’s terms. In Listen &amp; Reply, what the other person said is sent too.
+            Nothing is sent until you ask for sentences, and nothing is sent when AI is off.
+          </p>
           <Field label="Provider">
             {(id) => (
               <select
@@ -209,6 +214,13 @@ export function SettingsPanel({ showAi = true }: { showAi?: boolean }) {
               </select>
             )}
           </Field>
+          {provider && (
+            <label className="check">
+              <input type="checkbox" checked={settings.aiConfirm}
+                onChange={(e) => update({ aiConfirm: e.target.checked })} />
+              Check an AI sentence before it is spoken
+            </label>
+          )}
           {provider?.needsKey && (
             <>
               <Field

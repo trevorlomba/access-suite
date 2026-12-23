@@ -21,6 +21,7 @@ export const openaiAdapter: Adapter = async (cfg, prompt, _req, signal) => {
     throw new AiError('network', 'Could not reach OpenAI. Check your connection.');
   }
   if (res.status === 401 || res.status === 403) throw new AiError('auth', 'OpenAI rejected the API key. Check it in Settings.');
+  if (res.status === 404) throw new AiError('api', `OpenAI doesn't offer the model "${cfg.model}" any more. Pick another model in Settings.`);
   if (res.status === 429) throw new AiError('rate_limit', 'OpenAI rate limit reached. Try again in a moment.');
   if (!res.ok) throw new AiError('api', `OpenAI error ${res.status}.`);
   const data = (await res.json()) as { choices?: { message?: { content?: string } }[] };

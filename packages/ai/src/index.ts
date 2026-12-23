@@ -29,7 +29,8 @@ export const PROVIDERS: Record<ProviderId, ProviderInfo> = {
     needsKey: true,
     keyHint: 'sk-ant-…',
     keyUrl: 'https://console.anthropic.com/settings/keys',
-    defaultModel: 'claude-opus-5',
+    // Lowest-cost model by default: it's the user's own key and replies are short.
+    defaultModel: 'claude-haiku-4-5',
     models: [
       { id: 'claude-opus-5', label: 'Claude Opus 5 (best quality)' },
       { id: 'claude-sonnet-5', label: 'Claude Sonnet 5 (balanced)' },

@@ -90,7 +90,10 @@ Bootcamp-era; no accessibility functionality. Not reused.
 
 ## Data and secrets
 
-- No API keys or secrets were found in any repo or its history.
+- **Correction (Dec 2026):** an OpenAI API key was committed to an old deploy
+  branch of speech-assist-app in November 2024. It has been revoked and the
+  branch removed. No other keys or secrets were found in any repo or its
+  history.
 - The phrase banks, transcripts, training files and `names.json` in
   `accessible-language-generation` and `gpt-access-client` are **synthetic
   test data** written for development (confirmed by the author). Real user

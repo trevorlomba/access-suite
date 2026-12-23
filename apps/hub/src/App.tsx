@@ -91,7 +91,8 @@ export function App() {
             </li>
             <li>
               <strong>Private.</strong> Your words, saved phrases and settings stay in this browser. Nothing is sent
-              to us — there is no “us” server.
+              to us — there is no “us” server. If you turn on AI suggestions, the words you pick go to the AI company
+              you choose. Captions in Listen &amp; Reply may use your browser maker’s speech service.
             </li>
             <li>
               <strong>Works offline.</strong> After your first visit, every tool keeps working without a connection.
@@ -117,6 +118,10 @@ export function App() {
         <p>
           Open source (MIT). Built from earlier work on communication aids for people with ALS and locked-in
           syndrome.
+        </p>
+        <p>
+          Access Suite is not a medical device and can’t call for help. Keep another way to reach a caregiver or
+          emergency services, like a call bell or alert button, within reach.
         </p>
       </footer>
 
