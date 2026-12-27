@@ -1,0 +1,159 @@
+.tool {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 12px 16px 32px;
+}
+
+.tool-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.tool-header h1 {
+  font-size: 1.6rem;
+}
+
+.home-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.music-main {
+  display: grid;
+  gap: 14px;
+}
+
+.music-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+
+.music-where {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+/* Piano roll: a label column, then one column per half beat. */
+.roll {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.roll__row {
+  display: grid;
+  grid-template-columns: 4.5rem repeat(8, minmax(0, 1fr));
+  gap: 4px;
+  padding: 2px;
+  align-items: stretch;
+}
+
+.roll__row--head {
+  font-weight: 700;
+  color: var(--muted);
+  text-align: center;
+}
+
+.roll__label {
+  display: flex;
+  align-items: center;
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+
+.roll__gridcell {
+  display: flex;
+}
+
+.roll__cell {
+  flex: 1;
+  min-height: var(--target);
+  min-width: 0;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 1.6rem;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Each beat starts with a heavier left edge so the bar is easy to read. */
+.roll__cell--beat {
+  border-left-width: 5px;
+}
+
+.roll__cell:focus-visible {
+  outline: 4px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* A note is a filled cell plus a symbol, so it reads in grayscale too. */
+.roll__cell--start,
+.roll__cell--held {
+  background: var(--primary);
+  color: var(--primary-text);
+  border-color: var(--primary);
+}
+
+.roll__cell--held {
+  opacity: 0.8;
+}
+
+/* Where playback is now: a thick dashed frame, not color alone. */
+.roll__cell--now {
+  outline: 4px dashed var(--scan);
+  outline-offset: -6px;
+}
+
+:root[data-contrast='high'] .roll__cell {
+  border-color: #fff;
+}
+
+:root[data-contrast='high'] .roll__cell--start,
+:root[data-contrast='high'] .roll__cell--held {
+  background: var(--primary);
+  color: #000;
+  opacity: 1;
+}
+
+.roll__cell::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 6px;
+  width: 0;
+  background: var(--dwell);
+}
+
+.roll__cell.dwelling::after {
+  animation: dwell-fill var(--dwell-ms, 1000ms) linear forwards;
+}
+
+@media (max-width: 600px) {
+  .roll__row {
+    grid-template-columns: 3rem repeat(8, minmax(0, 1fr));
+    gap: 2px;
+  }
+  .roll__cell {
+    border-radius: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .roll__cell.dwelling::after {
+    animation-name: none;
+    width: 100%;
+  }
+}
