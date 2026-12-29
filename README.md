@@ -11,6 +11,12 @@ palsy — and the people who care for them.
 - **AI is optional.** Bring your own Anthropic or OpenAI key for sentence
   suggestions. It's stored only on your device and sent only to that provider.
 
+> **Safety:** Access Suite is not a medical device and can't call for help.
+> Keep another way to reach a caregiver or emergency services within reach.
+> AI suggestions are written by a model and can be wrong; by default each one
+> is shown once more for a check before it is spoken, and **Say it** always
+> speaks your own words unchanged.
+
 ## Tools
 
 | Tool | Status |
@@ -82,6 +88,9 @@ tradeoffs:
 
 - ✅ No server to run, pay for, secure, or have abused; the project costs $0.
 - ✅ The key is never sent to anyone but the provider the user chose.
+- ⚠️ The words a user picks (and, in Listen & Reply, the other person's
+  captioned words) go to that provider when suggestions are requested, under
+  the provider's own terms. The app says so in Settings.
 - ⚠️ The key lives in `localStorage`, so anything that can run script on this
   origin could read it. Mitigations: no third-party scripts, fonts or analytics
   are loaded, and the built site's Content Security Policy enforces that

@@ -21,6 +21,8 @@ export interface Settings {
   /** Stored only in this browser; sent only to the chosen provider. */
   aiKey: string;
   aiModel: string;
+  /** Show a chosen AI sentence for a final check before it is spoken. */
+  aiConfirm: boolean;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -36,6 +38,7 @@ export const DEFAULT_SETTINGS: Settings = {
   aiProvider: 'none',
   aiKey: '',
   aiModel: '',
+  aiConfirm: true,
 };
 
 export const SETTINGS_KEY = `${STORAGE_PREFIX}settings`;

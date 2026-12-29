@@ -84,7 +84,7 @@ describe('Phrase Board', () => {
     expect(screen.getByRole('button', { name: 'why' })).toBeInTheDocument();
   });
 
-  it('hides AI when off, and offers demo suggestions that speak when chosen', async () => {
+  it('hides AI when off, and offers demo suggestions that are checked, then spoken', async () => {
     const user = userEvent.setup();
     const { unmount } = renderApp();
     expect(screen.queryByText(/make it a sentence/i)).not.toBeInTheDocument();
@@ -96,6 +96,23 @@ describe('Phrase Board', () => {
     await user.click(screen.getByRole('button', { name: 'Ask it' }));
     const choice = await screen.findByRole('button', { name: 'Can I have water?' });
     await user.click(choice);
+    // Choosing only opens the check; nothing is spoken yet.
+    expect(spoken).toEqual([]);
+    const check = screen.getByRole('group', { name: 'Check this sentence' });
+    await user.click(within(check).getByRole('button', { name: 'Back to choices' }));
+    expect(spoken).toEqual([]);
+    await user.click(screen.getByRole('button', { name: 'Can I have water?' }));
+    await user.click(within(screen.getByRole('group', { name: 'Check this sentence' })).getByRole('button', { name: 'Speak it' }));
+    expect(spoken).toEqual(['Can I have water?']);
+  });
+
+  it('speaks a chosen AI sentence at once when the check is turned off', async () => {
+    const user = userEvent.setup();
+    renderApp({ aiProvider: 'demo', aiModel: 'demo', aiConfirm: false });
+    await user.click(screen.getByRole('button', { name: 'Needs' }));
+    await user.click(screen.getByRole('button', { name: 'water' }));
+    await user.click(screen.getByRole('button', { name: 'Ask it' }));
+    await user.click(await screen.findByRole('button', { name: 'Can I have water?' }));
     expect(spoken).toEqual(['Can I have water?']);
   });
 

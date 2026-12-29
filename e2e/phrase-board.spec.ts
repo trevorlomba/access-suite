@@ -66,13 +66,14 @@ test.describe('Phrase Board', () => {
     expect(await messageWords(page)).toEqual(['need']);
   });
 
-  test('demo AI suggestions speak when chosen', async ({ page }) => {
+  test('demo AI suggestions are checked, then spoken', async ({ page }) => {
     await prepare(page, { aiProvider: 'demo', aiModel: 'demo' });
     await page.goto(BOARD);
     await page.getByRole('button', { name: 'Needs' }).click();
     await page.getByRole('button', { name: 'blanket' }).click();
     await page.getByRole('button', { name: 'Ask it' }).click();
     await page.getByRole('button', { name: 'Can I have blanket?' }).click();
+    await page.getByRole('button', { name: 'Speak it' }).click();
     await expect.poll(() => spoken(page)).toEqual(['Can I have blanket?']);
   });
 

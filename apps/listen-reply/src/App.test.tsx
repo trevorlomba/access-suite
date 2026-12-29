@@ -86,6 +86,8 @@ describe('Listen & Reply', () => {
     await partnerSays(user, 'Would you like some tea');
     await user.click(screen.getByRole('button', { name: 'Yes…' }));
     await user.click(await screen.findByRole('button', { name: 'Yes, please.' }));
+    expect(spoken).toEqual([]);
+    await user.click(screen.getByRole('button', { name: 'Speak it' }));
     expect(spoken).toEqual(['Yes, please.']);
   });
 });

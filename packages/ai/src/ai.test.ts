@@ -56,7 +56,7 @@ describe('generate', () => {
       { adapters: { anthropic: adapter } },
     );
     expect(out).toEqual(['One.', 'Two.']);
-    expect(adapter.mock.calls[0]![0].model).toBe('claude-opus-5');
+    expect(adapter.mock.calls[0]![0].model).toBe('claude-haiku-4-5');
     expect(adapter.mock.calls[0]![1].user).toContain('"tea"');
   });
 
